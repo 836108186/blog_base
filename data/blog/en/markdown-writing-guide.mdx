@@ -1,0 +1,468 @@
+---
+title: 'Markdown Writing: Practical Syntax & Tips for Developers'
+lang: en
+date: '2025-10-23'
+tags:
+  - Markdown
+  - Writing Guide
+  - Blog Optimization
+keywords:
+  - Markdown tutorial
+  - Markdown syntax
+  - Markdown writing guide
+  - GitHub Flavored Markdown
+  - GFM tables and task lists
+  - what is Markdown
+
+summary: >-
+  A practical, developer-friendly guide to Markdown: core (CommonMark) syntax and GFM extensions, with real-world tips on formatting, code blocks, tables, and common rendering pitfalls.
+---
+
+import JsonLd from '@/components/JsonLd'
+
+![](/blog/markdown-writing-guide/cover_en.png)
+
+<Callout type="info" title="💡 TL;DR">
+This guide has two parts: <strong>CommonMark (core) syntax</strong> and <strong>GitHub Flavored Markdown (GFM)</strong>. Skim to the section you need if you’re refreshing your memory.
+</Callout>
+
+## Preface
+I’ve been using Markdown for years—docs, notes, and blog posts—but never sat down to organize my understanding. While reviewing my knowledge base, I took the chance to summarize the syntax and a few real-world tips. Hope it saves you time.
+
+## What is Markdown, and why use it?
+Markdown (file extensions `.md` / `.markdown`) was introduced in 2004 by John Gruber and Aaron Swartz. Its core idea is simple: **write readable plain text that can be converted directly into structured HTML/XHTML**.
+
+Because Markdown is lightweight and easy to write, you focus on content instead of fonts and layout. Many platforms adopt it for docs and posts—GitHub, Reddit, Discord, Stack Exchange, OpenStreetMap, SourceForge, and more. The semantic structure also plays nicely with LLMs. (This article was drafted in Obsidian.)
+
+## Standardization at a glance
+<Callout type="info" title="Heads-up">
+This section covers the <strong>CommonMark</strong> baseline that most editors support.
+</Callout>
+
+There are several Markdown variants:
+
+- **CommonMark**: a standardized spec and reference implementation that fixes ambiguities in the original syntax.
+- **GitHub Flavored Markdown (GFM)**: GitHub’s flavor that adds tables, task lists, autolinks, and more.
+- **Markdown Extra / MultiMarkdown**: community extensions supporting tables, footnotes, definition lists, math, etc.
+
+---
+
+## CommonMark: the core syntax
+
+### Paragraphs vs. line breaks
+They look similar when writing but render differently.
+
+**Paragraphs**  
+A paragraph is one or more lines of text. Separate paragraphs with a **blank line**:
+```markdown
+This is the first paragraph
+
+This is the second paragraph
+```
+
+Preview
+![Markdown paragraph preview](/blog/markdown-writing-guide/paragraph_preview.png "Markdown paragraph preview")
+HTML structure
+![Markdown paragraph HTML](/blog/markdown-writing-guide/paragraph.png "Markdown paragraph HTML")
+
+**Line breaks**
+To break a line **within the same paragraph**, add **two spaces** at the end of the line, then press Enter. This renders a `<br>`:
+
+```markdown
+First line··
+Second line (same paragraph)
+```
+
+Preview
+![Markdown line break preview](/blog/markdown-writing-guide/line_break_preview.png "Markdown line break preview")
+HTML structure
+![Markdown line break HTML](/blog/markdown-writing-guide/line_break.png "Markdown line break HTML")
+
+<Callout type="note" title="TIPS">In many WYSIWYG Markdown editors (e.g., Obsidian, Typora, Notion), line breaks and paragraphs are usually handled automatically; you don’t need to add spaces manually.</Callout>
+
+### Headings
+
+Use `#` for headings (`<h1>`–`<h6>`):
+
+```markdown
+# H1
+## H2
+### H3
+#### H4
+##### H5
+###### H6
+```
+
+Setext style (`=` for H1, `-` for H2) also works, but can be confusing in blogs:
+
+```markdown
+Heading level 1
+=
+
+Heading level 2
+-
+```
+
+Preview
+![Markdown headings preview](/blog/markdown-writing-guide/Headers_preview.png "Markdown headings preview")
+HTML structure
+![Markdown headings HTML](/blog/markdown-writing-guide/Headers.png "Markdown headings HTML")
+
+<Callout type="note" title="Tip">
+For blog posts, stick to H2–H4 for clarity and better SEO scanning.
+</Callout>
+
+### Emphasis
+
+Use `*` or `_`:
+
+```markdown
+*italic* or _italic_
+**bold** or __bold__
+***bold italic*** or ___bold italic___
+```
+
+Preview
+![Markdown emphasis preview](/blog/markdown-writing-guide/Emphasis_preview.png "Markdown emphasis preview")
+HTML structure
+![Markdown emphasis HTML](/blog/markdown-writing-guide/Emphasis.png "Markdown emphasis HTML")
+
+### Backslash escapes
+
+Escape special characters if you don’t want them parsed:
+
+```markdown
+This is a star \*, a hash \#, and an underscore \_
+```
+
+### Blockquotes
+
+Use `>`; nest with multiple `>`:
+
+```markdown
+> A quote
+>> A nested quote
+```
+
+Preview
+![Markdown blockquote preview](/blog/markdown-writing-guide/blockquotes_preview2.png "Markdown blockquote preview")
+
+### Lists
+
+**Unordered lists**: `-`, `*`, or `+`:
+
+```markdown
+- Item 1
+- Item 2
+  - Subitem 2.1
+  - Subitem 2.2
+* Item 3
++ Item 4
+```
+
+Preview
+![Markdown unordered list preview](/blog/markdown-writing-guide/unordered_lists_preview.png "Markdown unordered list preview")
+HTML structure
+![Markdown unordered list HTML](/blog/markdown-writing-guide/unordered_lists_preview2.png "Markdown unordered list HTML")
+
+**Ordered lists**: `1.`, `2.`, …
+
+```markdown
+1. First
+2. Second
+   1. Second-A
+   2. Second-B
+3. Third
+```
+
+Preview
+![Markdown ordered list preview](/blog/markdown-writing-guide/ordered_lists_preview.png "Markdown ordered list preview")
+HTML structure
+![Markdown ordered list HTML](/blog/markdown-writing-guide/ordered_lists_preview2.png "Markdown ordered list HTML")
+
+### Links
+
+**Inline links**:
+
+```markdown
+[Visit Google](https://www.google.com "Google Homepage")
+```
+
+Markdown renders this as: [Visit Google](https://www.google.com "Google Homepage")
+
+
+**Reference links** (easier to manage at scale):
+
+```markdown
+See [Google][g], [Yahoo][y], and [Bing][b].
+[g]: https://www.google.com "Google"
+[y]: https://search.yahoo.com "Yahoo Search"
+[b]: https://www.bing.com "Bing"
+```
+Renders as:
+See [Google](https://www.google.com "Google"), [Yahoo](https://search.yahoo.com "Yahoo Search"), and [Bing](https://www.bing.com "Bing").
+
+### Images
+
+Same idea as links; always include meaningful `alt` text (accessibility + image SEO):
+
+```markdown
+![Heading levels diagram](/blog/markdown-writing-guide/headers.png "Heading levels")
+```
+Renders as:
+![Heading levels diagram](/blog/markdown-writing-guide/image_preview.png "Heading levels")
+
+### Horizontal rules
+
+Any of the following:
+
+```markdown
+---
+***
+___
+```
+
+### Code
+
+**Inline code**:
+
+```markdown
+Use `console.log("Hello, World!")` for a quick check.
+```
+
+**Fenced code blocks** (include a language for highlighting):
+
+````markdown
+```javascript
+console.log("Hello Markdown!");
+```
+````
+
+<Callout type="info" title="Note">
+Highlighters vary across editors; language hints help. In MDX, if backticks conflict, wrap with an extra outer fence.
+</Callout>
+
+### Inline HTML
+
+Many renderers accept small bits of HTML like `<br>`, `<kbd>`, `<sub>/<sup>`. In MDX you can drop in components directly—just watch your HTML/JSX syntax and closing tags.
+
+---
+
+## GFM: useful extensions
+
+<Callout type="info" title="Note">
+Most modern editors—Obsidian, Typora, VS Code—support GFM or provide compatible rendering.
+</Callout>
+
+### Task lists
+
+```markdown
+- [x] Done
+- [ ] Todo
+```
+
+Result:
+
+* [x] Done
+* [ ] Todo
+
+### Tables
+
+```markdown
+| Field    | Description |
+|----------|-------------|
+| Header   | Title       |
+| Paragraph| Text block  |
+```
+
+Alignment:
+
+```markdown
+| Left  | Center | Right |
+|:----- |:-----: | ----:|
+| A     |   B    |     C|
+```
+
+### Strikethrough
+
+```markdown
+~~This text is removed~~
+```
+
+Result: ~~This text is removed~~
+
+### Autolinks
+
+Just paste a URL:
+
+```
+https://github.com
+```
+
+### Emoji
+
+```markdown
+:smile: :rocket: :memo:
+```
+
+Result: 😄 🚀 📝
+
+### Syntax highlighting (fenced blocks)
+
+````markdown
+```python
+def hello():
+    print("Hello, Markdown!")
+```
+````
+
+Preview
+![Markdown syntax highlighting preview](/blog/markdown-writing-guide/syntax_highlighting_preview.png "Markdown syntax highlighting preview")
+
+<Callout type="note" title="FYI">
+GFM supports many languages out of the box—JavaScript, Python, HTML, and more.
+</Callout>
+
+---
+
+## Wrap-up
+
+That’s it for the essentials. If this helped, consider bookmarking it for quick refreshers before you publish.
+
+## Useful references
+
+* [Markdown (original)](https://daringfireball.net/projects/markdown/)
+* [CommonMark Spec](https://commonmark.org/)
+* [GitHub Flavored Markdown](https://github.github.com/gfm/)
+
+<JsonLd
+data={{
+"@context": "[https://schema.org](https://schema.org)",
+"@graph": [
+  {
+    "@type": "Article",
+    "inLanguage": "en-US",
+    "headline": "Markdown Writing: Practical Syntax & Tips for Developers",
+    "datePublished": "2025-10-23",
+    "keywords": "Markdown tutorial, Markdown syntax, Markdown writing guide, GFM, MDX best practices",
+    "articleSection": [
+      "CommonMark core syntax",
+      "GFM extensions"
+    ],
+    "about": [
+      "paragraphs and line breaks",
+      "headings",
+      "lists",
+      "links",
+      "images",
+      "code blocks",
+      "tables",
+      "task lists"
+    ],
+    "isPartOf": {
+      "@type": "Blog"
+    }
+  },
+  {
+    "@type": "FAQPage",
+    "inLanguage": "en-US",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What's the difference between paragraphs and line breaks in Markdown?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Separate paragraphs with a blank line. For a line break inside the same paragraph, add two trailing spaces then press Enter; it renders as <br>. If your tool removes trailing spaces, use <br /> instead."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why don’t my Markdown line breaks work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formatters or MDX pipelines often strip trailing spaces. Allow trailing spaces, or switch to <br />."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I create heading levels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use # through ###### for H1–H6 (e.g., ## for H2). For blogs, H2–H4 is a good range for readability and SEO."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do inline code and code blocks work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Wrap inline code in backticks, e.g., `code`. For multi-line blocks, fence with three backticks and add a language hint for highlighting, e.g., `javascript ... `."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Must ordered list numbers be sequential in source?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Renderers auto-number, but keeping numbers sequential in source code improves readability and maintenance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I write inline links vs. reference links?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Inline: [text](URL \"title\"). Reference: [text][id] with an [id]: URL \"title\" definition elsewhere (often at the end)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I write GFM tables and task lists?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tables use pipes with --- for the header row; alignment uses :---, :---:, ---:. Task lists use - [x] and - [ ]."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I add strikethrough and Emoji?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Strikethrough: ~~text~~. Emoji: :name:, e.g., :rocket:."
+        }
+      }
+    ]
+  },
+  {
+    "@type": "HowTo",
+    "inLanguage": "en-US",
+    "name": "Add a line break without starting a new paragraph",
+    "description": "Break a line inside the same paragraph in Markdown.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Write the first line",
+        "text": "Type your first line as usual."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Add two spaces at the end",
+        "text": "Insert two spaces at the end of the line."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Press Enter",
+        "text": "Press Enter to move to the next line; it will render as <br>."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Preview",
+        "text": "If it doesn’t break, your tool may strip spaces—switch to <br />."
+      }
+    ]
+  }
+]
+}}
+/>
+
+
